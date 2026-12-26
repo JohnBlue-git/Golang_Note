@@ -382,5 +382,5 @@ Understanding how these work together is key to building robust, efficient Go ap
 **Next Steps:**
 1. Run `go run main.go` and observe the flow
 2. Read the code in `demonstrateIntegrated()`
-3. Check out the "Goroutines Tutorial" folder for more depth
+3. Check out `goroutines-tutorial/` for more depth
 4. Build your own integrated example!

@@ -7,17 +7,15 @@ A complete, beginner-friendly tutorial for learning Go's goroutines and concurre
 ## 📂 File Structure
 
 ```
-Goroutines/
-├── README                          ← Comprehensive tutorial (START HERE!)
-├── QUICK_REFERENCE.txt            ← Cheat sheet for quick lookup
-├── run.sh                          ← Interactive menu to run examples
-│
-├── 01_basic_goroutine.go          ← Level 1: Basics
-├── 02_intermediate_goroutine.go   ← Level 2: WaitGroups & Channels
-├── 03_advanced_goroutine.go       ← Level 3: Advanced Patterns
-│
-├── exercises.go                    ← Practice problems
-└── solutions.go                    ← Solutions to exercises
+goroutines-tutorial/
+├── README                          ← Comprehensive tutorial (start here)
+├── QUICK_REFERENCE.txt             ← Cheat sheet
+├── run.sh                          ← Interactive menu
+├── 01-basic/main.go                ← Level 1: Basics
+├── 02-intermediate/main.go         ← Level 2: WaitGroups & Channels
+├── 03-advanced/main.go             ← Level 3: Advanced Patterns
+├── exercises/main.go               ← Practice problems
+└── solutions/main.go               ← Exercise solutions
 ```
 
 ## 🚀 Quick Start (3 Steps)
@@ -33,38 +31,38 @@ cat README
 # Option A: Interactive menu
 ./run.sh
 
-# Option B: Run individually
-go run 01_basic_goroutine.go
-go run 02_intermediate_goroutine.go
-go run 03_advanced_goroutine.go
+# Option B: Run individually from this directory
+go run ./01-basic
+go run ./02-intermediate
+go run ./03-advanced
 ```
 
 ### Step 3: Practice!
 ```bash
 # Work on exercises
-go run exercises.go
+go run ./exercises
 
 # Check solutions when ready
-go run solutions.go
+go run ./solutions
 ```
 
 ## 📚 Learning Path
 
 ### Beginner (Week 1)
 - [ ] Read README sections 1-5
-- [ ] Run `01_basic_goroutine.go`
+- [ ] Run `01-basic/main.go`
 - [ ] Complete exercises 1-3
 - [ ] Understand: goroutines, basic channels, WaitGroup
 
 ### Intermediate (Week 2)
 - [ ] Read README sections 6-7
-- [ ] Run `02_intermediate_goroutine.go`
+- [ ] Run `02-intermediate/main.go`
 - [ ] Complete exercises 4-7
 - [ ] Understand: buffered channels, select, mutex
 
 ### Advanced (Week 3)
 - [ ] Read README sections 8-9
-- [ ] Run `03_advanced_goroutine.go`
+- [ ] Run `03-advanced/main.go`
 - [ ] Complete exercises 8-10
 - [ ] Understand: context, worker pools, pipelines
 
@@ -133,19 +131,18 @@ for w := 1; w <= 3; w++ {
 
 ### Basic Run
 ```bash
-cd Goroutines
-go run 01_basic_goroutine.go
+go run ./01-basic
 ```
 
 ### With Race Detection
 ```bash
-go run -race 01_basic_goroutine.go
+go run -race ./01-basic
 ```
 
 ### Build and Run
 ```bash
-go build 01_basic_goroutine.go
-./01_basic_goroutine
+go build -o basic-example ./01-basic
+./basic-example
 ```
 
 ## 📖 Documentation References
@@ -162,7 +159,7 @@ go build 01_basic_goroutine.go
 
 ## 🎯 Practice Exercises
 
-The `exercises.go` file contains 10 exercises + 1 bonus:
+The `exercises/main.go` file contains 10 exercises + 1 bonus:
 
 | # | Exercise | Difficulty | Topics |
 |---|----------|------------|--------|
@@ -182,19 +179,19 @@ The `exercises.go` file contains 10 exercises + 1 bonus:
 
 ```bash
 # Run basic examples
-go run 01_basic_goroutine.go
+go run ./01-basic
 
 # Run with race detector
-go run -race 02_intermediate_goroutine.go
+go run -race ./02-intermediate
 
 # Run all via menu
 ./run.sh
 
 # Practice exercises
-go run exercises.go
+go run ./exercises
 
 # View solutions
-go run solutions.go
+go run ./solutions
 
 # View quick reference
 cat QUICK_REFERENCE.txt
@@ -337,4 +334,4 @@ Happy Learning! 🚀
 
 **Questions?** Review the README or check QUICK_REFERENCE.txt
 **Issues?** Run with `-race` flag to detect problems
-**Stuck?** Look at solutions.go (but try first!)
+**Stuck?** Look at `solutions/main.go` (but try first!)

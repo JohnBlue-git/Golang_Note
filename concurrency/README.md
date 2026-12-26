@@ -96,35 +96,35 @@ The code also includes separate demonstrations of each pattern (commented out by
 ## Project Structure
 
 ```
-Golang/
-├── main.go                           # Main program with all concurrency demos
-├── go.mod                            # Go module definition
-├── run.sh                            # Quick installation & run script
-├── README                            # This file
-└── Goroutines Tutorial/              # 📚 Complete Goroutines Tutorial
-    ├── GETTING_STARTED.md            # Quick start guide
-    ├── OVERVIEW.txt                  # Visual overview of tutorial
-    ├── QUICK_REFERENCE.txt           # Syntax cheat sheet
-    ├── run.sh                        # Interactive menu to run examples
-    ├── 01_basic_goroutine.go         # Level 1: Basics
-    ├── 02_intermediate_goroutine.go  # Level 2: WaitGroups & Channels  
-    ├── 03_advanced_goroutine.go      # Level 3: Advanced Patterns
-    ├── exercises.go                  # Practice problems (10 + bonus)
-    └── solutions.go                  # Solutions to exercises
+concurrency/
+├── main.go                              # Integrated concurrency demo
+├── go.mod                               # Go module definition
+├── run.sh                               # Run the concurrency demo
+├── README.md                            # This file
+└── goroutines-tutorial/
+    ├── 01-basic/main.go                 # Level 1: Basics
+    ├── 02-intermediate/main.go          # Level 2: WaitGroups & Channels
+    ├── 03-advanced/main.go              # Level 3: Advanced Patterns
+    ├── exercises/main.go                # Practice problems
+    ├── solutions/main.go                # Exercise solutions
+    ├── GETTING_STARTED.md               # Quick start guide
+    ├── OVERVIEW.txt                     # Visual overview
+    ├── QUICK_REFERENCE.txt              # Syntax cheat sheet
+    └── run.sh                           # Interactive menu
 ```
 
 ### 🎓 New to Go? Start Here!
 
-If you're new to Golang and goroutines, check out the **comprehensive tutorial**:
+If you're new to Go and goroutines, start in `goroutines-tutorial/`:
 
 ```bash
-cd "Goroutines Tutorial"
+cd goroutines-tutorial
 cat GETTING_STARTED.md   # Quick overview
 cat OVERVIEW.txt         # Visual guide
 ./run.sh                 # Interactive examples
 ```
 
-The "Goroutines Tutorial" folder contains:
+The tutorial contains:
 - Step-by-step tutorial from beginner to advanced
 - 3 levels of examples with increasing complexity
 - 10 practice exercises with solutions

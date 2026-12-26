@@ -1,7 +1,12 @@
 #!/bin/bash
 
-# Goroutines Tutorial Runner
-# This script helps you run all the goroutine examples
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+run_example() {
+    (cd "$SCRIPT_DIR/$1" && go run .)
+}
 
 echo "╔════════════════════════════════════════════════════════╗"
 echo "║         GOROUTINES TUTORIAL - Quick Start             ║"
@@ -19,48 +24,48 @@ fi
 echo "✅ Go version: $(go version)"
 echo ""
 echo "Available examples:"
-echo "  1. Basic Goroutines (01_basic_goroutine.go)"
-echo "  2. Intermediate Patterns (02_intermediate_goroutine.go)"
-echo "  3. Advanced Patterns (03_advanced_goroutine.go)"
-echo "  4. Practice Exercises (exercises.go)"
-echo "  5. Exercise Solutions (solutions.go)"
+echo "  1. Basic Goroutines (01-basic)"
+echo "  2. Intermediate Patterns (02-intermediate)"
+echo "  3. Advanced Patterns (03-advanced)"
+echo "  4. Practice Exercises (exercises)"
+echo "  5. Exercise Solutions (solutions)"
 echo "  A. Run all examples"
 echo "  Q. Quit"
 echo ""
 
-read -p "Select an option (1-5, A, or Q): " choice
+read -r -p "Select an option (1-5, A, or Q): " choice
 
 case $choice in
     1)
         echo ""
         echo "Running Basic Goroutines..."
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run 01_basic_goroutine.go
+        run_example 01-basic
         ;;
     2)
         echo ""
         echo "Running Intermediate Patterns..."
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run 02_intermediate_goroutine.go
+        run_example 02-intermediate
         ;;
     3)
         echo ""
         echo "Running Advanced Patterns..."
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run 03_advanced_goroutine.go
+        run_example 03-advanced
         ;;
     4)
         echo ""
         echo "Running Practice Exercises..."
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        echo "💡 Complete the exercises in exercises.go first!"
-        go run exercises.go
+        echo "💡 Complete the exercises in exercises/main.go first!"
+        run_example exercises
         ;;
     5)
         echo ""
         echo "Running Exercise Solutions..."
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run solutions.go
+        run_example solutions
         ;;
     [Aa])
         echo ""
@@ -69,22 +74,22 @@ case $choice in
         
         echo "1️⃣  BASIC GOROUTINES"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run 01_basic_goroutine.go
+        run_example 01-basic
         echo ""
         
         echo "2️⃣  INTERMEDIATE PATTERNS"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run 02_intermediate_goroutine.go
+        run_example 02-intermediate
         echo ""
         
         echo "3️⃣  ADVANCED PATTERNS"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run 03_advanced_goroutine.go
+        run_example 03-advanced
         echo ""
         
         echo "4️⃣  SOLUTIONS"
         echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        go run solutions.go
+        run_example solutions
         ;;
     [Qq])
         echo "Goodbye! Happy learning! 🚀"
@@ -103,10 +108,10 @@ echo ""
 echo "💡 Tips:"
 echo "  • Read the README for detailed explanations"
 echo "  • Modify the examples to experiment"
-echo "  • Run with race detector: go run -race <file>.go"
-echo "  • Complete exercises.go for practice"
+echo "  • Run with race detector from an example directory: go run -race ."
+echo "  • Complete exercises/main.go for practice"
 echo ""
 echo "📚 Next steps:"
-echo "  • Try the exercises in exercises.go"
+echo "  • Try the exercises in exercises/main.go"
 echo "  • Read 'Effective Go' concurrency section"
 echo "  • Build a small concurrent project"

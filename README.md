@@ -29,9 +29,6 @@ go run .
 ```sh
 (cd oop && go test ./... && go vet ./...)
 (cd concurrency && go test ./... && go vet ./...)
-for example in concurrency/goroutines-tutorial/*; do
-  (cd "$example" && go run .)
-done
 ```
 
 ## Scope
