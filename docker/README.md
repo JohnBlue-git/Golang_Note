@@ -24,8 +24,8 @@ Run from the repository root:
 ```
 
 `run.sh` builds the image if needed and prints the command it executes.
-The `playground/` module is deliberately independent from `tutorial/`, `oop/`,
-and `concurrency/`; scratch changes there cannot break `verify.sh`.
+The `playground/` module is deliberately independent from `tutorial/`; it is
+also included in `verify.sh`.
 
 ## Native Go is still supported
 

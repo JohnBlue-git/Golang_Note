@@ -15,7 +15,7 @@ docker run --rm \
   --env GOCACHE=/tmp/go-build-cache \
   "$IMAGE_NAME" \
   bash -euc '
-    for module in tutorial oop concurrency; do
+    for module in tutorial playground; do
       printf "\n=== %s: go test ===\n" "$module"
       (cd "/workspace/$module" && go test ./...)
       printf "\n=== %s: go vet ===\n" "$module"

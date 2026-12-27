@@ -8,12 +8,18 @@ package main
 import "C"
 
 import (
+	"errors"
 	"fmt"
+	"log"
 	"unsafe"
 )
 
-func addThroughC(left, right int64) int64 {
-	return int64(C.c_add_i64(C.int64_t(left), C.int64_t(right)))
+func addThroughC(left, right int64) (int64, error) {
+	var result C.int64_t
+	if C.c_add_i64(C.int64_t(left), C.int64_t(right), &result) == 0 {
+		return 0, errors.New("C addition overflow")
+	}
+	return int64(result), nil
 }
 
 func manhattanThroughC(x, y int32) int64 {
@@ -27,8 +33,12 @@ func cStringByteLength(value string) int {
 	return int(C.c_string_byte_length(cString))
 }
 
-func addThroughCpp(left, right int64) int64 {
-	return int64(C.cpp_add_i64(C.int64_t(left), C.int64_t(right)))
+func addThroughCpp(left, right int64) (int64, error) {
+	var result C.int64_t
+	if C.cpp_add_i64(C.int64_t(left), C.int64_t(right), &result) == 0 {
+		return 0, errors.New("C++ addition overflow")
+	}
+	return int64(result), nil
 }
 
 func manhattanThroughCpp(x, y int32) int64 {
@@ -43,10 +53,18 @@ func cppStringByteLength(value string) int {
 }
 
 func main() {
-	fmt.Println("sum via C:", addThroughC(2, 3))
+	sumC, err := addThroughC(2, 3)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("sum via C:", sumC)
 	fmt.Println("Manhattan distance via C:", manhattanThroughC(-3, 4))
 	fmt.Println("C string byte length:", cStringByteLength("Go界"))
-	fmt.Println("sum via C++:", addThroughCpp(2, 3))
+	sumCpp, err := addThroughCpp(2, 3)
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Println("sum via C++:", sumCpp)
 	fmt.Println("Manhattan distance via C++:", manhattanThroughCpp(-3, 4))
 	fmt.Println("C++ string byte length:", cppStringByteLength("Go界"))
 }

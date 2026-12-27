@@ -13,11 +13,12 @@ typedef struct {
 	int32_t y;
 } c_point;
 
-int64_t c_add_i64(int64_t left, int64_t right);
+// Addition functions return 1 on success and 0 on overflow or a null result.
+int c_add_i64(int64_t left, int64_t right, int64_t *result);
 int64_t c_manhattan(c_point point);
 size_t c_string_byte_length(const char *value);
 
-int64_t cpp_add_i64(int64_t left, int64_t right);
+int cpp_add_i64(int64_t left, int64_t right, int64_t *result);
 int64_t cpp_manhattan(c_point point);
 size_t cpp_string_byte_length(const char *value);
 

@@ -10,9 +10,6 @@ tests for behavior the chapter introduces.
 - [Docker toolchain and commands](./docker/README.md)
 - [Go tutorial](./tutorial/README.md)
 - [Go playground](./playground/README.md)
-- [OOP and package design](./oop/README.md)
-- [Concurrency and asynchronous patterns](./concurrency/README.md)
-- [Goroutine tutorial](./concurrency/goroutines-tutorial/README.md)
 
 ## Quick Start
 
@@ -45,10 +42,7 @@ The tutorial chapters are intended to be read in order:
 6. `ch05_networking/`: TCP plus inter-process communication (IPC)
 7. `ch06_ffi/`: calling C and C++ through cgo
 
-The existing examples remain available in their own modules:
-
-- `oop/`: structs, interfaces, methods, packages, and package layout
-- `concurrency/`: goroutines, channels, worker pools, pipelines, mutexes,
-  wait groups, and `select`
-- `goroutines-tutorial/`: beginner to advanced standalone examples
+OOP and functional patterns are introduced in Chapter 01, package design in
+Chapter 02, and concurrency in Chapter 04. The separate legacy examples have
+been removed so the chapter-based tutorial is the maintained learning path.
 

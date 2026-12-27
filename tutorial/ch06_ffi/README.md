@@ -3,10 +3,10 @@
 cgo allows Go code to call C and C++ through the platform's C ABI. The examples
 compare matching implementations in [`native_c.c`](native_c.c) and
 [`native_cpp.cpp`](native_cpp.cpp), declared in [`native.h`](native.h) and
-called through Go wrappers in [`main.go`](main.go). They add integers, pass a
-C-compatible struct by value, and measure a NUL-terminated string's byte
-length. Tests include extreme signed coordinates to verify both implementations
-widen before negating.
+called through Go wrappers in [`main.go`](main.go). They add integers with
+overflow checks, pass a C-compatible struct by value, and measure a
+NUL-terminated string's byte length. Tests include extreme signed coordinates
+to verify both implementations widen before negating.
 
 Unlike Rust's separate `c/` and `cpp/` source directories, these native files
 sit beside the Go package: cgo compiles C and C++ files found in the package
